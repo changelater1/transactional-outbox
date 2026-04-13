@@ -1,0 +1,16 @@
+databaseChangeLog:
+  - changeSet:
+      id: 4
+      author: changelater1
+      changes:
+        - sql:
+            sql: |
+              ALTER TABLE retryable_task 
+              ALTER COLUMN created_at SET DEFAULT CURRENT_TIMESTAMP,
+              ALTER COLUMN updated_at SET DEFAULT CURRENT_TIMESTAMP;
+              
+              -- Заполнить существующие записи, если есть
+              UPDATE retryable_task 
+              SET created_at = COALESCE(created_at, NOW()),
+                  updated_at = COALESCE(updated_at, NOW())
+              WHERE created_at IS NULL OR updated_at IS NULL;

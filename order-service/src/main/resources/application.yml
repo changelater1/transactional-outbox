@@ -21,6 +21,23 @@ spring:
     enabled: true
     change-log: classpath:db/changelog/db.changelog-master.yaml
 
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      acks: all
+      retries: 3
+      properties:
+        enable.idempotence: true
+
+  # Настройки Outbox Scheduler
+  outbox:
+    scheduler:
+      fixed-rate: 10000  # Проверка каждые 10 секунд
+    topic:
+      orders: order-events  # Имя топика для событий заказов
+
 server:
   port: 8080
 
